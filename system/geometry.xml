@@ -1,0 +1,9 @@
+<geometry>
+  <dimensions name="dimensions" value="1" />
+  <LX         name="LX"         value="1" />
+  <LY         name="LY"         value="1" />
+  <LZ         name="LZ"         value="1" />
+  <nCellsX    name="nCellsX"    value="50" />
+  <nCellsY    name="nCellsY"    value="1" />
+  <nCellsZ    name="nCellsZ"    value="1" />
+</geometry>

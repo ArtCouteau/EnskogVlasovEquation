@@ -1,0 +1,6 @@
+<control>
+  <solver name="solver"     value="1stOrder" />
+  <deltaT name="deltaT"     value="0.01" />
+  <tEnd   name="tEnd"       value="1" />
+  <output name="outputFile" value="output" />
+</control>

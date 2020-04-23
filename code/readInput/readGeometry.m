@@ -8,17 +8,13 @@ function system = readGeometry(system)
     %     - nCellsY: number of cells in y-direction
     %     - nCellsZ: number of cells in z-direction
     
-    % Read XML input file
-    geometry = readXMLFile([system.mainPath '\system\geometry.xml']);
+    % Read XML geometry file
+    geometry = [];
+    geometry = readXMLFile(geometry, [system.mainPath '\system\geometry.xml']);
     
     % Convert strings to other types (if necessary)
-    geometry.dimensions.value = str2double(geometry.dimensions.value);
-    geometry.LX.value = str2double(geometry.LX.value);
-    geometry.LY.value = str2double(geometry.LY.value);
-    geometry.LZ.value = str2double(geometry.LZ.value);
-    geometry.nCellsX.value = str2double(geometry.nCellsX.value);
-    geometry.nCellsY.value = str2double(geometry.nCellsY.value);
-    geometry.nCellsZ.value = str2double(geometry.nCellsZ.value);
+    geometry.info = convStructFields2Num(geometry.info, ...
+        {'dimensions','LX','LY','LZ','nCellsX','nCellsY','nCellsZ'});
     
     % Store geometry information in system structure
     system.input.geometry = geometry;

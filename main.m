@@ -16,7 +16,7 @@ addpath(genpath(system.mainPath))
 system = readInput(system);
 
 % Starting solver
-% system = solve(system);
+system = solve(system);
 
 % Remove path
 rmpath(genpath(system.mainPath))

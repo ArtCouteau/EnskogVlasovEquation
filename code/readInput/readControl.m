@@ -5,13 +5,13 @@ function system = readControl(system)
     %     - tEnd: duration of the simulation
     %     - outputFile: name of output files
     
-    % Read XML control file
-    control = readXMLFile([system.mainPath '\system\control.xml']);
+    % Reads XML control file
+    control = [];
+    control = readXMLFile(control, [system.mainPath '\system\control.xml']);
     
-    % Convert strings to other types (if necessary)
-    control.deltaT.value = str2double(control.deltaT.value);
-    control.tEnd.value = str2double(control.tEnd.value);
+    % Converts strings to other types (if necessary)
+    control.info = convStructFields2Num(control.info, {'deltaT','tEnd'});
     
-    % Store control information in system structure
+    % Stores control information in system structure
     system.input.control = control;
 end

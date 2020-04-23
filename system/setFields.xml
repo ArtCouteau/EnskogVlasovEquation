@@ -1,0 +1,47 @@
+<initialFields>
+    <density>
+        <boxD1>
+            <name name="boxD1" />
+            <value value="1" />
+            <type> 
+                <name name="box" />
+                <x0 x0="0" />
+                <x1 x1="0.7" />
+                <y0 y0="0" />
+                <y1 y1="1" />
+                <z0 z0="0" />
+                <z1 z1="1" />
+            </type>
+        </boxD1>
+        
+        <boxD2>
+            <name name="boxD2" />
+            <value value="2" />
+            <type> 
+                <name name="box" />
+                <x0 x0="0" />
+                <x1 x1="0.7" />
+                <y0 y0="0" />
+                <y1 y1="1" />
+                <z0 z0="0" />
+                <z1 z1="1" />
+            </type>
+        </boxD2>
+    </density>
+    
+    <velocityX>
+        <boxVX1>
+            <name name="boxVX1" />
+            <value value="1" />
+            <type> 
+                <name name="box" />
+                <x0 x0="0" />
+                <x1 x1="0.7" />
+                <y0 y0="0" />
+                <y1 y1="1" />
+                <z0 z0="0" />
+                <z1 z1="1" />
+            </type>
+        </boxVX1>
+    </velocityX>
+</initialFields>

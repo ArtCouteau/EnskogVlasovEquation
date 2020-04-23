@@ -5,9 +5,9 @@ function system = solve(system)
     control = system.input.control;
     
     % Solver selection
-    switch control.solver.value
+    switch control.info.solver
         case '1stOrder'
-            system = solveFirstOrder(system);
+%             system = solveFirstOrder(system);
         
         otherwise
             warning('Unknown type of solver. Check control file')

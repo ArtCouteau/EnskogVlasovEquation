@@ -3,7 +3,6 @@ function system = generateGrid(system)
     % the system.mesh structure
     
     geometryInfo = system.input.geometry.info;
-    solverInfo = system.solver.info;
     
     % Creates vectors containing grid points
     system.solver.mesh.X = linspace(0, geometryInfo.LX, geometryInfo.nCellsX)';
@@ -14,12 +13,4 @@ function system = generateGrid(system)
     system.solver.mesh.deltaX = geometryInfo.LX/geometryInfo.nCellsX;
     system.solver.mesh.deltaY = geometryInfo.LY/geometryInfo.nCellsY;
     system.solver.mesh.deltaZ = geometryInfo.LZ/geometryInfo.nCellsZ;
-    
-    % Matrices containing solution variables (Euler explicit)
-    for i = 1:solverInfo.nVariables
-        system.solver.variables.(solverInfo.variables{i}).actual = ...
-            zeros(geometryInfo.nCellsX, geometryInfo.nCellsY, geometryInfo.nCellsZ);
-        system.solver.variables.(solverInfo.variables{i}).old = ...
-            system.solver.variables.(solverInfo.variables{i}).actual;
-    end
 end

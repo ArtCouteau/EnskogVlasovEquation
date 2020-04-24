@@ -5,13 +5,11 @@ function system = initialConditions(system)
     switch system.input.control.info.solver
         case '1stOrder'
             system.solver.info.equations = ...
-                {'density'};
-%                 {'density','momentum','energy','stress tensor','heat flux'};
+                {'density','momentum'};
+%                 {'density','momentum','energy','stressTensor','heatFlux'};
             system.solver.info.variables = ...
-                {'density'};
-%                 {'density','velocityX','velocityY','velocityZ','energy', ...
-%                  'sigmaXX','sigmaXY','sigmaXZ','sigmaYY','sigmaYZ','sigmaZZ', ...
-%                  'heat flux'};
+                {'density','velocity'};
+%                 {'density','velocity','energy','stressTensor','heatFlux'};
             system.solver.info.nVariables = numel(system.solver.info.variables);
         
         otherwise
@@ -22,6 +20,9 @@ function system = initialConditions(system)
     
     % Initiate time
     system.solver.info.time = 0;
+    
+    % Generate variables structures
+    system = generateVariables(system);
     
     % Generate grid information and matrices for solution variables
     system = generateGrid(system);

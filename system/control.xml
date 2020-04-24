@@ -4,5 +4,6 @@
         <deltaT deltaT="0.01" />
         <tEnd tEnd="1" />
         <outuputFile outputFile="output" />
+        <timeScheme timeScheme="EulerForward" />
     </info>
 </control>

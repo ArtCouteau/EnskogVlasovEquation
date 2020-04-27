@@ -16,15 +16,6 @@ function system = solveFirstOrder(system)
         system.solver.info.time = system.solver.info.time + control.deltaT;
         
         % Display progress
-        % !!/\!!
-        if (mod(system.solver.info.time/control.tEnd, 0.1) <= control.deltaT*0.1) % Works but nor great
-        % !!/\!!    
-            disp ...
-            ( ...
-                ['Simulation progress: ' ...
-                num2str(100*system.solver.info.time/control.tEnd) ...
-                ' %'] ...
-            )
-        end
+        displayProgression(system)
     end
 end

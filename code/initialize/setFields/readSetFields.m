@@ -17,16 +17,19 @@ function system = readSetFields(system)
                                              {'value'});
                     setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}).type = ...
                         convStructFields2Num(setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}).type, ...
-                                             {'x0','x1','y0','y1','z0','z1'});
+                                             {'domain'});
+                    setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}) = ...
+                        convDomain2Coordinates(setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}), ...
+                            system.solver.mesh);
 
                 otherwise
-                    warning('Unknown type of initial field constructor. Check initialFields file')
-                    system.error.message = 'Unknown type of initial field constructor';
-                    return    
+                    system.error.message = ['Unknown type of setField constructor' ...
+                        setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}).type.name];
+                    error('Unknown type of setField constructor. Check setFields file')
             end
         end
     end
     
     % Stores control information in system structure
-    system.setFields = setFields; % Debug
+    system.functions.setFields = setFields;
 end

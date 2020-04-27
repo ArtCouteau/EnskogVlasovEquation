@@ -1,15 +1,15 @@
 function system = initialConditions(system)
     % Assign initial values to variables
     
+    controlInfo = system.input.control.info;
+    
     % Selection of variables and equations to solve
-    switch system.input.control.info.solver
+    switch controlInfo.solver
         case '1stOrder'
             system.solver.info.equations = ...
-                {'density','momentum'};
-%                 {'density','momentum','energy','stressTensor','heatFlux'};
+                {'density','momentum','energy','stressTensor','heatFlux'};
             system.solver.info.variables = ...
-                {'density','velocity'};
-%                 {'density','velocity','energy','stressTensor','heatFlux'};
+                {'density','velocity','energy','stressTensor','heatFlux'};
             system.solver.info.nVariables = numel(system.solver.info.variables);
         
         otherwise
@@ -29,7 +29,4 @@ function system = initialConditions(system)
     
     % Assign initial values to variables and construct boundary conditions
     system = assignInitialFieldsAndBC(system);
-    
-    % Overwrite initial fields with info specified in setFields (optional)
-    system = readSetFields(system);
 end

@@ -2,15 +2,17 @@
     <density>
         <boxD1>
             <name name="boxD1" />
-            <value value="1" />
+            <value value="5" />
             <type> 
                 <name name="box" />
-                <x0 x0="0" />
-                <x1 x1="0.7" />
-                <y0 y0="0" />
-                <y1 y1="1" />
-                <z0 z0="0" />
-                <z1 z1="1" />
+                <domain>
+                    <X0 X0="0" />
+                    <X1 X1="0.7" />
+                    <Y0 Y0="0" />
+                    <Y1 Y1="1" />
+                    <Z0 Z0="0" />
+                    <Z1 Z1="1" />
+                </domain>
             </type>
         </boxD1>
         
@@ -19,29 +21,37 @@
             <value value="2" />
             <type> 
                 <name name="box" />
-                <x0 x0="0" />
-                <x1 x1="0.7" />
-                <y0 y0="0" />
-                <y1 y1="1" />
-                <z0 z0="0" />
-                <z1 z1="1" />
+                <domain>
+                    <X0 X0="0.8" />
+                    <X1 X1="0.9" />
+                    <Y0 Y0="0" />
+                    <Y1 Y1="1" />
+                    <Z0 Z0="0" />
+                    <Z1 Z1="1" />
+                </domain>
             </type>
         </boxD2>
     </density>
     
-    <velocityX>
-        <boxVX1>
-            <name name="boxVX1" />
-            <value value="1" />
+    <velocity>
+            <boxV1>
+            <name name="boxV1" />
+            <value> 
+                <X X="2" />
+                <Y Y="2" />
+                <Z Z="0" />
+            </value>
             <type> 
                 <name name="box" />
-                <x0 x0="0" />
-                <x1 x1="0.7" />
-                <y0 y0="0" />
-                <y1 y1="1" />
-                <z0 z0="0" />
-                <z1 z1="1" />
+                <domain>
+                    <X0 X0="0" />
+                    <X1 X1="0.7" />
+                    <Y0 Y0="0" />
+                    <Y1 Y1="1" />
+                    <Z0 Z0="0" />
+                    <Z1 Z1="1" />
+                </domain>
             </type>
-        </boxVX1>
-    </velocityX>
+        </boxV1>
+    </velocity>
 </initialFields>

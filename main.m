@@ -8,15 +8,15 @@
 clearvars
 close all
 
-% Include path for all functions
+% Include path to all functions
 system.mainPath = pwd;
 addpath(genpath(system.mainPath))
 
-% Reading control input file
-system = readInput(system);
+% Initialize simulation
+system = initialize(system);
 
 % Starting solver
 system = solve(system);
 
-% Remove path
-rmpath(genpath(system.mainPath))
+% Remove path to all functions
+% rmpath(genpath(system.mainPath))

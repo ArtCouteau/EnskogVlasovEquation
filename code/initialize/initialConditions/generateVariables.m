@@ -29,7 +29,7 @@ function system = generateVariables(system)
         
         % Matrices containing solution variables fields, depending on
         % chosen time scheme
-        switch controlInfo.timeScheme
+        switch controlInfo.schemes.temporal
             case 'EulerForward'
                 tVariableI.field.n = generateVariablesFields(tVariableI.type, geometryInfo);
                 tVariableI.field.nM1 = tVariableI.field.n;
@@ -49,18 +49,17 @@ end
 function struct = generateVariablesFields(type, geometryInfo)
     % Generate variable fields according to the type of the variable
     
-%     struct = [];
     switch type
         case 'scalar'
-            struct = zeros(geometryInfo.nCellsX, geometryInfo.nCellsY, geometryInfo.nCellsZ);
+            struct = zeros(geometryInfo.nPointsX, geometryInfo.nPointsY, geometryInfo.nPointsZ);
 
         case 'vector'
-            struct.X = zeros(geometryInfo.nCellsX, geometryInfo.nCellsY, geometryInfo.nCellsZ);
+            struct.X = zeros(geometryInfo.nPointsX, geometryInfo.nPointsY, geometryInfo.nPointsZ);
             struct.Y = struct.X;
             struct.Z = struct.X;
 
         case 'symmMatrix'
-            struct.XX = zeros(geometryInfo.nCellsX, geometryInfo.nCellsY, geometryInfo.nCellsZ);
+            struct.XX = zeros(geometryInfo.nPointsX, geometryInfo.nPointsY, geometryInfo.nPointsZ);
             struct.XY = struct.XX;
             struct.XZ = struct.XX;
             struct.YY = struct.XX;

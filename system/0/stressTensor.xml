@@ -1,0 +1,26 @@
+<stressTensor>
+    <defaultValue>
+        <XX XX="1" />
+        <XY XY="1" />
+        <XZ XZ="1" />
+        <yy YY="1" />
+        <YZ YZ="1" />
+        <ZZ ZZ="1" />
+    </defaultValue>
+
+    <boundaries>
+        <bottom>
+            <type
+                type="noJump"
+                value="0"
+            /> 
+        </bottom>
+        
+        <top>
+            <type
+                type="noJump"
+                value="0"
+            />
+        </top>
+    </boundaries>
+</stressTensor>

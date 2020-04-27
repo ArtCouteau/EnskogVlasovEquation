@@ -10,7 +10,7 @@ function system = readControl(system)
     control = readXMLFile(control, [system.mainPath '\system\control.xml']);
     
     % Converts strings to other types (if necessary)
-    control.info = convStructFields2Num(control.info, {'deltaT','tEnd'});
+    control.info = convStructFields2Num(control.info, {'deltaT','tEnd','display','functions'});
     
     % Stores control information in system structure
     system.input.control = control;

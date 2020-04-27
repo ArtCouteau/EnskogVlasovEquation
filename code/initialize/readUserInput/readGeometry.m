@@ -4,9 +4,9 @@ function system = readGeometry(system)
     %     - LX: length of domain in x-direction [m]
     %     - LY: length of domain in x-direction [m]
     %     - LZ: length of domain in x-direction [m]
-    %     - nCellsX: number of cells in x-direction
-    %     - nCellsY: number of cells in y-direction
-    %     - nCellsZ: number of cells in z-direction
+    %     - nPointsX: number of cells in x-direction
+    %     - nPointsY: number of cells in y-direction
+    %     - nPointsZ: number of cells in z-direction
     
     % Read XML geometry file
     geometry = [];
@@ -14,7 +14,7 @@ function system = readGeometry(system)
     
     % Convert strings to other types (if necessary)
     geometry.info = convStructFields2Num(geometry.info, ...
-        {'dimensions','LX','LY','LZ','nCellsX','nCellsY','nCellsZ'});
+        {'dimensions','LX','LY','LZ','nPointsX','nPointsY','nPointsZ'});
     
     % Store geometry information in system structure
     system.input.geometry = geometry;

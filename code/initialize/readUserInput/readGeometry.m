@@ -16,6 +16,8 @@ function system = readGeometry(system)
     geometry.info = convStructFields2Num(geometry.info, ...
         {'dimensions','LX','LY','LZ','nPointsX','nPointsY','nPointsZ'});
     
+    geometry.info.nPoints = geometry.info.nPointsX*geometry.info.nPointsY*geometry.info.nPointsZ;
+    
     % Store geometry information in system structure
     system.input.geometry = geometry;
 end

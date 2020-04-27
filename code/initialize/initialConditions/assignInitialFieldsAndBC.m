@@ -7,19 +7,19 @@ function system = assignInitialFieldsAndBC(system)
     % Read initial fields and BC XML files
     system = readInitialFieldsAndBC(system);
     
-    for i = 1:solverInfo.nVariables
-        tVariableI = system.solver.variables.(solverInfo.variables{i});
+    for iNV = 1:solverInfo.nVariables
+        tVariableI = system.solver.variables.(solverInfo.variables{iNV});
         
         % Assign initial value to the whole domain
-        tFieldNames = fieldnames(tVariableI.field);
-        for j = 1:numel(tFieldNames)
-            tVariableI.field.(tFieldNames{j}) = ...
+        tFieldNamesT = fieldnames(tVariableI.field);
+        for jFNT = 1:numel(tFieldNamesT)
+            tVariableI.field.(tFieldNamesT{jFNT}) = ...
                 assignVariablesInitialFields(tVariableI.type, ...
-                    tVariableI.field.(tFieldNames{j}), tVariableI.defaultValue);
+                    tVariableI.field.(tFieldNamesT{jFNT}), tVariableI.defaultValue);
         end
     
         % Store variables initial values information back into system
-        system.solver.variables.(solverInfo.variables{i}) = tVariableI;
+        system.solver.variables.(solverInfo.variables{iNV}) = tVariableI;
     end
 end
 

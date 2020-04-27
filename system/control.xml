@@ -11,7 +11,7 @@
         </display>
         
         <schemes>
-            <temporal temporal="EulerForward" />
+            <temporal temporal="EulerBackward" />
             
             <spatial>
                 <firstOrder firstOrder="upwind" />

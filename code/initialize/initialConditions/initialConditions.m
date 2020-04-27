@@ -21,7 +21,7 @@ function system = initialConditions(system)
     % Initiate time
     system.solver.info.time = 0;
     
-    % Generate variables structures
+    % Generate variables and solution variable (later used in solver) structures
     system = generateVariables(system);
     
     % Generate grid information and matrices for solution variables

@@ -11,6 +11,18 @@ function system = readControl(system)
     
     % Converts strings to other types (if necessary)
     control.info = convStructFields2Num(control.info, {'deltaT','tEnd','display','functions'});
+            
+    % Check number of time steps needed to construct solution, based on
+    % temporal scheme
+    switch control.info.schemes.temporal
+        case {'EulerForward','EulerBackward'}
+            control.info.schemes.timeFields = {'n','nM1'};
+
+        otherwise
+            system.error.message = 'Unknown type of time scheme';
+            error(['Unknown type of time scheme ' sovlerInfo.timeScheme ...
+                     '. Check system/control file'])
+    end
     
     % Stores control information in system structure
     system.input.control = control;

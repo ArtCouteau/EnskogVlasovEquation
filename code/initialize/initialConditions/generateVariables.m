@@ -5,21 +5,24 @@ function system = generateVariables(system)
     geometryInfo = system.input.geometry.info;
     solverInfo = system.solver.info;
     
-    for i = 1:solverInfo.nVariables
+    for iNV = 1:solverInfo.nVariables
         % Generate variables substructures
-        system.solver.variables.(solverInfo.variables{i}).name = solverInfo.variables{i};
+        system.solver.variables.(solverInfo.variables{iNV}).name = solverInfo.variables{iNV};
         
-        tVariableI = system.solver.variables.(solverInfo.variables{i});
+        tVariableI = system.solver.variables.(solverInfo.variables{iNV});
         % Assign type (scalar, vector, ...) to variables
         switch tVariableI.name
             case {'density','energy'}
                 tVariableI.type = 'scalar';
+                tVariableI.numelem = 1;
                 
             case {'velocity','heatFlux'}
                 tVariableI.type = 'vector';
+                tVariableI.numelem = 3;
                 
             case 'stressTensor'
                  tVariableI.type = 'symmMatrix';
+                tVariableI.numelem = 6;
                  
             otherwise
                 warning(['Unknown variable ' tVariableI])
@@ -27,22 +30,18 @@ function system = generateVariables(system)
                 return
         end
         
-        % Matrices containing solution variables fields, depending on
-        % chosen time scheme
-        switch controlInfo.schemes.temporal
-            case 'EulerForward'
-                tVariableI.field.n = generateVariablesFields(tVariableI.type, geometryInfo);
-                tVariableI.field.nM1 = tVariableI.field.n;
-                
-            otherwise
-                system.error.message = 'Unknown type of time scheme';
-                error(['Unknown type of time scheme ' sovlerInfo.timeScheme ...
-                         '. Check system/control file'])
+        % Matrices containing solution variables fields
+        for jTF = 1:numel(controlInfo.schemes.timeFields)
+            tVariableI.field.(controlInfo.schemes.timeFields{jTF}) = ...
+                generateVariablesFields(tVariableI.type, geometryInfo);
         end
-
+        
         % Store variables initial fields back into system
-        system.solver.variables.(solverInfo.variables{i}) = tVariableI;
+        system.solver.variables.(solverInfo.variables{iNV}) = tVariableI;
     end
+    
+    % Generate solution variable
+    system = generateSolutionVariable(system);
 end
 
 % ----- Local function generateVariablesFields -----
@@ -51,15 +50,15 @@ function struct = generateVariablesFields(type, geometryInfo)
     
     switch type
         case 'scalar'
-            struct = zeros(geometryInfo.nPointsX, geometryInfo.nPointsY, geometryInfo.nPointsZ);
+            struct = zeros(geometryInfo.nPoints, 1);
 
         case 'vector'
-            struct.X = zeros(geometryInfo.nPointsX, geometryInfo.nPointsY, geometryInfo.nPointsZ);
+            struct.X = zeros(geometryInfo.nPoints, 1);
             struct.Y = struct.X;
             struct.Z = struct.X;
 
         case 'symmMatrix'
-            struct.XX = zeros(geometryInfo.nPointsX, geometryInfo.nPointsY, geometryInfo.nPointsZ);
+            struct.XX = zeros(geometryInfo.nPoints, 1);
             struct.XY = struct.XX;
             struct.XZ = struct.XX;
             struct.YY = struct.XX;

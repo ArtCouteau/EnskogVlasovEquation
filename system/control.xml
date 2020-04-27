@@ -1,0 +1,28 @@
+<control>
+    <info>
+        <solver solver="1stOrder" />
+        <deltaT deltaT="0.01" />
+        <tEnd tEnd="1" />
+        <outuputFile outputFile="output" />
+        
+        <display>
+            <displayMessages displayMessages="0" />
+            <displayProgression displayProgression="0" />
+        </display>
+        
+        <schemes>
+            <temporal temporal="EulerBackward" />
+            
+            <spatial>
+                <firstOrder firstOrder="upwind" />
+                <secondOrder secondOrder="centered" />
+            </spatial>
+        </schemes>
+        
+        <matrixSystemSolver matrixSystemSolver="Jacobi" />
+        
+        <functions>
+            <setFields setFields="1" />
+        </functions>
+    </info>
+</control>

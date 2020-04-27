@@ -1,0 +1,19 @@
+<density>
+    <defaultValue defaultValue="1" />
+
+    <boundaries>
+        <bottom>
+            <type
+                type="noJump"
+                value="0"
+            /> 
+        </bottom>
+        
+        <top>
+            <type
+                type="noJump"
+                value="0"
+            />
+        </top>
+    </boundaries>
+</density>

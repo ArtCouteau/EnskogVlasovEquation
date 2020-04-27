@@ -1,0 +1,11 @@
+<geometry>
+    <info>
+        <dimensions dimensions="1" />
+        <LX LX="1" />
+        <LY LY="1" />
+        <LZ LZ="1" />
+        <nPointsX nPointsX="100" />
+        <nPointsY nPointsY="1" />
+        <nPointsZ nPointsZ="1" />
+    </info>
+</geometry>

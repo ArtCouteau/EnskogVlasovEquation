@@ -16,7 +16,7 @@ addpath(genpath(system.mainPath))
 system = initialize(system);
 
 % Starting solver
-system = solve(system);
+% system = solve(system);
 
 % Remove path to all functions
 % rmpath(genpath(system.mainPath))

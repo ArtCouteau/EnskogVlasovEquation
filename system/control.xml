@@ -3,6 +3,7 @@
         <solver solver="1stOrder1D" />
         <deltaT deltaT="0.01" />
         <tEnd tEnd="1" />
+        <tOutput tOutput="0.1" />
         <outuputFile outputFile="output" />
         
         <display>
@@ -11,7 +12,9 @@
         </display>
         
         <schemes>
-            <temporal temporal="EulerBackward" />
+            <temporal> 
+                <scheme scheme="EulerBackward" />
+            </temporal>
             
             <spatial>
                 <firstOrder firstOrder="upwind" />

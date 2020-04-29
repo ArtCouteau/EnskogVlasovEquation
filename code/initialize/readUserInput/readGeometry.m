@@ -14,7 +14,7 @@ function system = readGeometry(system)
     
     % Convert strings to other types (if necessary)
     geometry.info = convStructFields2Num(geometry.info, ...
-        {'dimensions','LX','LY','LZ','nPointsX','nPointsY','nPointsZ'});
+        {'LX','LY','LZ','nPointsX','nPointsY','nPointsZ'});
     
     geometry.info.nPoints = geometry.info.nPointsX*geometry.info.nPointsY*geometry.info.nPointsZ;
     

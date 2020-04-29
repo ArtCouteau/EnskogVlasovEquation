@@ -1,6 +1,6 @@
 <geometry>
     <info>
-        <dimensions dimensions="1" />
+        <dimensions dimensions="1D" />
         <LX LX="1" />
         <LY LY="1" />
         <LZ LZ="1" />

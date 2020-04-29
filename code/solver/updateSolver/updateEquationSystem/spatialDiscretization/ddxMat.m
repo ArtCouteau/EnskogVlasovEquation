@@ -1,4 +1,4 @@
-function A = grad(variable, parameter, scheme)
+function A = ddxMat(system, varargin)
     % Generate discretized matrix for first-order spatial derivative,
     % depending on chosen scheme
     %
@@ -6,7 +6,11 @@ function A = grad(variable, parameter, scheme)
     
     switch system.input.control.info.schemes.spatial.firstOdrer
         case 'upwind'
-            A = gradUpwind(parameter);
+            if(nargin == 0)
+                error('Extra argument missing to determine side of upwind scheme')
+            else
+                A = ddxMatUpwind(varargin{1});
+            end
             
         otherwise
             error(['Unknown spatial scheme ' scheme])
@@ -14,7 +18,7 @@ function A = grad(variable, parameter, scheme)
 end
 
 % ----- Local function gradUpwind -----
-function A = gradUpwind(parameter)
+function A = ddxMatUpwind(parameter)
     % Generate discretized matrix for first-order spatial derivative, when
     % the chosen scheme is upwind
     

@@ -1,17 +1,22 @@
 function system = solve(system)
     % Main solver function
-    % Run the simulation depending on the selected solver
+    %
+    % Run the simulation until specified time
     
-    control = system.input.control;
+    controlInfo = system.input.control.info;
     
-    % Solver selection
-    switch control.info.solver
-        case '1stOrder'
-%             system = solveFirstOrder(system);
+    % Time loop
+    while(system.solver.time < controlInfo.tEnd)
+        % Solve equations
+        system = solveEquationSystem(system);
         
-        otherwise
-            warning('Unknown type of solver. Check control file')
-            system.error.message = 'Unknown type of solver';
-            return
+        % Update variables and time step
+        system = updateSolver(system);
+        
+        % Write output files
+        writeOutput(system);
+        
+        % Display progress
+        displayProgression(system)
     end
 end

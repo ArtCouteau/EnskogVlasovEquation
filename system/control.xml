@@ -1,20 +1,29 @@
 <control>
     <info>
-        <solver solver="1stOrder" />
+        <solver>
+            <order order="1stOrder" />
+            <dimensions dimensions="1D" />
+            <timeEvolution timeEvolution="steadyState" />
+        </solver>
+        
         <deltaT deltaT="0.01" />
         <tEnd tEnd="1" />
+        <tOutput tOutput="0.1" />
         <outuputFile outputFile="output" />
         
         <display>
             <displayMessages displayMessages="0" />
             <displayProgression displayProgression="0" />
+            <display1DWarnings display1DWarnings="0" />
         </display>
         
         <schemes>
-            <temporal temporal="EulerBackward" />
+            <temporal> 
+                <scheme scheme="EulerForward" />
+            </temporal>
             
             <spatial>
-                <firstOrder firstOrder="upwind" />
+                <firstOrder firstOrder="centered" />
                 <secondOrder secondOrder="centered" />
             </spatial>
         </schemes>

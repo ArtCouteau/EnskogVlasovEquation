@@ -37,8 +37,8 @@
             <boxV1>
             <name name="boxV1" />
             <value> 
-                <X X="2" />
-                <Y Y="2" />
+                <X X="3" />
+                <Y Y="0" />
                 <Z Z="0" />
             </value>
             <type> 

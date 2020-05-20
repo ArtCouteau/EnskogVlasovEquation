@@ -4,24 +4,28 @@ function system = initialConditions(system)
     controlInfo = system.input.control.info;
     
     % Selection of variables and equations to solve
-    switch controlInfo.solver
-        case '1stOrder'
+    switch controlInfo.solver.order
+        case {'1stOrder','1stOrder1D'}
+            % TEST FOR EQUATION TRANSLATOR
+%             system.solver.info.equations = ...
+%                 {'density','momentum','energy','stressTensor','heatFlux'};
+%             system.solver.info.variables = ...
+%                 {'density','velocity','energy','stressTensor','heatFlux'};
             system.solver.info.equations = ...
-                {'density','momentum','energy','stressTensor','heatFlux'};
+                {'density'};
             system.solver.info.variables = ...
-                {'density','velocity','energy','stressTensor','heatFlux'};
+                {'density'};
             system.solver.info.nVariables = numel(system.solver.info.variables);
         
         otherwise
-            warning('Unknown type of solver. Check control file')
             system.error.message = 'Unknown type of solver';
-            return
+            error('Unknown type of solver. Check control file')
     end
     
     % Initiate time
-    system.solver.info.time = 0;
+    system.solver.time = 0;
     
-    % Generate variables and solution variable (later used in solver) structures
+    % Generate variable structures
     system = generateVariables(system);
     
     % Generate grid information and matrices for solution variables

@@ -1,10 +1,10 @@
 function system = initialize(system)
-    % Main reading function. Calls other subfunctions to read user info on
-    % control (type of solver, time step ...), geometry (mesh info), ...
+    % Initialize the solver by reading user input
     
-    % Reads control and geometry user fino
+    % Reads control, geometry and constants files
     system = readControl(system);
     system = readGeometry(system);
+    system = readConstants(system);
     
     % Constructs variables fields with initial conditions
     system = initialConditions(system);
@@ -15,4 +15,7 @@ function system = initialize(system)
         system = assignSetFields(system);
         displayMessage(system, 'Finished running setFields')
     end
+    
+    % Generate system of equation
+    system = generateSolver(system);
 end

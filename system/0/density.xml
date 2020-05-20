@@ -1,5 +1,5 @@
 <density>
-    <defaultValue defaultValue="1" />
+    <defaultValue defaultValue="15" />
 
     <boundaries>
         <bottom>

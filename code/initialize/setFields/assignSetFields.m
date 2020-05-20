@@ -8,21 +8,23 @@ function system = assignSetFields(system)
     
     fieldNamesSF = fieldnames(setFields);
     for iFN = 1:numel(fieldNamesSF)
-        tVariableI = system.solver.variables.(fieldNamesSF{iFN});
-        
-        fieldnamesV = fieldnames(setFields.(fieldNamesSF{iFN}));
-        for jFN = 1:numel(fieldnamesV)
-            fieldnamesT = fieldnames(tVariableI.field);
-            for kNT = 1:numel(fieldnamesT)
-                tVariableI.field.(fieldnamesT{kNT}) = ...
-                    assignVariablesSetFields(tVariableI.type, ...
-                        tVariableI.field.(fieldnamesT{kNT}), ...
-                        setFields.(fieldNamesSF{iFN}).(fieldnamesV{jFN}));
+        if (ismember(fieldNamesSF{iFN}, system.solver.info.variables))
+            tVariableI = system.solver.variables.(fieldNamesSF{iFN});
+
+            fieldnamesV = fieldnames(setFields.(fieldNamesSF{iFN}));
+            for jFN = 1:numel(fieldnamesV)
+                fieldnamesT = fieldnames(tVariableI.field);
+                for kNT = 1:numel(fieldnamesT)
+                    tVariableI.field.(fieldnamesT{kNT}) = ...
+                        assignVariablesSetFields(tVariableI.type, ...
+                            tVariableI.field.(fieldnamesT{kNT}), ...
+                            setFields.(fieldNamesSF{iFN}).(fieldnamesV{jFN}));
+                end
             end
-        end
         
-        % Store variables setFields values back into system
-        system.solver.variables.(fieldNamesSF{iFN}) = tVariableI;
+            % Store variables setFields values back into system
+            system.solver.variables.(fieldNamesSF{iFN}) = tVariableI;
+        end
     end
 end
 

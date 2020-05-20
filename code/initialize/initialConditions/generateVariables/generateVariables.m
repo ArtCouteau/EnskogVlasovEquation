@@ -30,7 +30,7 @@ function system = generateVariables(system)
         % Matrices containing solution variables fields
         for jTF = 1:numel(controlInfo.schemes.temporal.timeFields)
             tVariableI.field.(controlInfo.schemes.temporal.timeFields{jTF}) = ...
-                generateVariablesFields(tVariableI.type, geometryInfo);
+                generateVariablesFields(tVariableI.type, controlInfo, geometryInfo);
         end
         
         % Store variables initial fields back into system
@@ -39,10 +39,10 @@ function system = generateVariables(system)
 end
 
 % ----- Local function generateVariablesFields -----
-function struct = generateVariablesFields(type, geometryInfo)
+function struct = generateVariablesFields(type, controlInfo, geometryInfo)
     % Generate variable fields according to the type of the variable
     
-    switch geometryInfo.dimensions
+    switch controlInfo.solver.dimensions
         case '1D'
             switch type
                 case 'scalar'
@@ -99,7 +99,7 @@ function struct = generateVariablesFields(type, geometryInfo)
             end
             
         otherwise
-            error(['Unknow number of dimensions ' geometryInfo.dimensions])
+            error(['Unknow number of dimensions ' controlInfo.solver.dimensions])
     end
 end
 

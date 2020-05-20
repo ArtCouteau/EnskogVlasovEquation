@@ -1,6 +1,11 @@
 <control>
     <info>
-        <solver solver="1stOrder1D" />
+        <solver>
+            <order order="1stOrder" />
+            <dimensions dimensions="1D" />
+            <timeEvolution timeEvolution="steadyState" />
+        </solver>
+        
         <deltaT deltaT="0.01" />
         <tEnd tEnd="1" />
         <tOutput tOutput="0.1" />
@@ -9,15 +14,16 @@
         <display>
             <displayMessages displayMessages="0" />
             <displayProgression displayProgression="0" />
+            <display1DWarnings display1DWarnings="0" />
         </display>
         
         <schemes>
             <temporal> 
-                <scheme scheme="EulerBackward" />
+                <scheme scheme="EulerForward" />
             </temporal>
             
             <spatial>
-                <firstOrder firstOrder="upwind" />
+                <firstOrder firstOrder="centered" />
                 <secondOrder secondOrder="centered" />
             </spatial>
         </schemes>

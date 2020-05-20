@@ -1,9 +1,10 @@
 function system = initialize(system)
     % Initialize the solver by reading user input
     
-    % Reads control and geometry files
+    % Reads control, geometry and constants files
     system = readControl(system);
     system = readGeometry(system);
+    system = readConstants(system);
     
     % Constructs variables fields with initial conditions
     system = initialConditions(system);
@@ -15,6 +16,6 @@ function system = initialize(system)
         displayMessage(system, 'Finished running setFields')
     end
     
-    % Generate solver structures
+    % Generate system of equation
     system = generateSolver(system);
 end

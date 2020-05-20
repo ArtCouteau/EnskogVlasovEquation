@@ -1,9 +1,5 @@
 function system = readControl(system)
     % Reads user info for control
-    %     - solver: type of solver
-    %     - deltaT: time step
-    %     - tEnd: duration of the simulation
-    %     - outputFile: name of output files
     
     % Reads XML control file
     control = [];
@@ -32,6 +28,11 @@ function system = readControl(system)
             system.error.message = 'Unknown type of time scheme';
             error(['Unknown type of time scheme ' solverInfo.timeScheme ...
                      '. Check system/control file'])
+    end
+    
+    % Check if the simulation is 1D, otherwise not implemented
+    if (~(strcmp(control.info.solver.dimensions, '1D')))
+        error('Simulations other than 1D is not implemented')
     end
     
     % Stores control information in system structure

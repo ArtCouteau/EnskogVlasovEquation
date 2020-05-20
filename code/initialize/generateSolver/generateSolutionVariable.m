@@ -7,8 +7,8 @@ function system = generateSolutionVariable(system)
     solverInfo = system.solver.info;
     
     % Generate solution variable struct
-    system.solver.equations.solutionVariable = [];
-    solVariable = system.solver.equations.solutionVariable;
+    system.solver.equationSystem.solutionVariable = [];
+    solVariable = system.solver.equationSystem.solutionVariable;
     
     solVariable.numelem = 0;
     for iSV = 1:numel(solverInfo.variables)
@@ -59,5 +59,5 @@ function system = generateSolutionVariable(system)
     end
     
     % Store solution variable info back into system
-    system.solver.equations.solutionVariable = solVariable;
+    system.solver.equationSystem.solutionVariable = solVariable;
 end

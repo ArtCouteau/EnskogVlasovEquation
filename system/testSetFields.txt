@@ -1,0 +1,29 @@
+
+    
+    <energy>
+        <expressionE1>
+            <name name="expressionE1" />
+            <type> 
+                <name name="expression" />
+                <expression expression="1.478e5 - (mesh.x/2.82e-8)*943.3" />
+                <condition condition="(mesh.x GOE 0) AND (mesh.x SOE 1)" />
+            </type>
+        </expressionE1>
+    </energy>
+    <density>
+        <boxD1>
+            <name name="boxD1" />
+            <type> 
+                <name name="box" />
+                <value value="2" />
+                <domain>
+                    <X0 X0="1.13e-8" />
+                    <X1 X1="1.69e-8" />
+                    <Y0 Y0="0" />
+                    <Y1 Y1="1" />
+                    <Z0 Z0="0" />
+                    <Z1 Z1="1" />
+                </domain>
+            </type>
+        </boxD1>
+    </density>

@@ -1,13 +1,13 @@
 <control>
     <info>
         <solver>
-            <order order="1stOrder" />
+            <name name="0thOrder" />
             <dimensions dimensions="1D" />
-            <timeEvolution timeEvolution="steadyState" />
+            <timeEvolution timeEvolution="transient" />
         </solver>
         
-        <deltaT deltaT="0.01" />
-        <tEnd tEnd="1" />
+        <deltaT deltaT="5e-13" />
+        <tEnd tEnd="1e-6" />
         <tOutput tOutput="0.1" />
         <outuputFile outputFile="output" />
         
@@ -19,7 +19,7 @@
         
         <schemes>
             <temporal> 
-                <scheme scheme="EulerForward" />
+                <scheme scheme="Crank-Nicholson" />
             </temporal>
             
             <spatial>
@@ -27,8 +27,6 @@
                 <secondOrder secondOrder="centered" />
             </spatial>
         </schemes>
-        
-        <matrixSystemSolver matrixSystemSolver="Jacobi" />
         
         <functions>
             <setFields setFields="1" />

@@ -7,24 +7,23 @@ function system = readSetFields(system)
     
     % Converts strings to other types (if necessary)
     fieldNamesSF = fieldnames(setFields);
-    for i = 1:numel(fieldNamesSF)
-        fieldNamesSFChild = fieldnames(setFields.(fieldNamesSF{i}));
-        for j = 1:numel(fieldNamesSFChild)
-            switch setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}).type.name
+    for iSF = 1:numel(fieldNamesSF)
+        fieldNamesSFChild = fieldnames(setFields.(fieldNamesSF{iSF}));
+        for jSFC = 1:numel(fieldNamesSFChild)
+            switch setFields.(fieldNamesSF{iSF}).(fieldNamesSFChild{jSFC}).type.name
                 case 'box'
-                    setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}) = ...
-                        convStructFields2Num(setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}), ...
-                                             {'value'});
-                    setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}).type = ...
-                        convStructFields2Num(setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}).type, ...
-                                             {'domain'});
-                    setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}) = ...
-                        convDomain2Coordinates(setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}), ...
+                    setFields.(fieldNamesSF{iSF}).(fieldNamesSFChild{jSFC}).type = ...
+                        convStructFields2Num(setFields.(fieldNamesSF{iSF}).(fieldNamesSFChild{jSFC}).type, ...
+                                             {'value','domain'});
+                    setFields.(fieldNamesSF{iSF}).(fieldNamesSFChild{jSFC}) = ...
+                        convDomain2Coordinates(setFields.(fieldNamesSF{iSF}).(fieldNamesSFChild{jSFC}), ...
                             system.solver.mesh);
+                        
+                case 'expression'
 
                 otherwise
                     system.error.message = ['Unknown type of setField constructor' ...
-                        setFields.(fieldNamesSF{i}).(fieldNamesSFChild{j}).type.name];
+                        setFields.(fieldNamesSF{iSF}).(fieldNamesSFChild{jSFC}).type.name];
                     error('Unknown type of setField constructor. Check setFields file')
             end
         end

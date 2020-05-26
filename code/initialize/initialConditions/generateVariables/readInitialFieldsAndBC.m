@@ -5,40 +5,38 @@ function system = readInitialFieldsAndBC(system)
     boundaryNames = {'bottom','top','left','right','front','back'};
     
     % Read initial values XML files
-    for i = 1:solverInfo.nVariables
-        system.solver.variables.(solverInfo.variables{i}) = ...
-                readXMLFile(system.solver.variables.(solverInfo.variables{i}), ...
-                    ['system\0\' solverInfo.variables{i} '.xml']);
+    for iNV = 1:solverInfo.nVariables
+        system.solver.variables.(solverInfo.variables{iNV}) = ...
+                readXMLFile(system.solver.variables.(solverInfo.variables{iNV}), ...
+                    ['system\0\' solverInfo.variables{iNV} '.xml']);
                             
         % Converts strings to double
-        system.solver.variables.(solverInfo.variables{i}) = ...
-            convStructFields2Num(system.solver.variables.(solverInfo.variables{i}), {'defaultValue'});
+        system.solver.variables.(solverInfo.variables{iNV}) = ...
+            convStructFields2Num(system.solver.variables.(solverInfo.variables{iNV}), {'defaultValue'});
         
         % Assign boundary conditions and convert strings to double (if necessary)
-        tBoundaries = system.solver.variables.(solverInfo.variables{i}).boundaries;
-        for j = 1:numel(boundaryNames)
+        tBoundaries = system.solver.variables.(solverInfo.variables{iNV}).boundaries;
+        for jBN = 1:numel(boundaryNames)
             % If no boundary condition type has been specified, set it to periodic
-            if (~(isfield(tBoundaries, (boundaryNames{j}))))
-                tBoundaries.(boundaryNames{j}).type = 'periodic';
+            if (~(isfield(tBoundaries, (boundaryNames{jBN}))))
+                tBoundaries.(boundaryNames{jBN}).type = 'periodic';
             end
             
-            switch tBoundaries.(boundaryNames{j}).type
-                case 'noJump'
-                    tBoundaries.(boundaryNames{j}) =  ...
-                        convStructFields2Num(tBoundaries.(boundaryNames{j}),{'value'});
+            switch tBoundaries.(boundaryNames{jBN}).type
+                case {'fixedValue'}
+                    tBoundaries.(boundaryNames{jBN}) =  ...
+                        convStructFields2Num(tBoundaries.(boundaryNames{jBN}),{'value'});
                         
-                case 'periodic'
+                case {'periodic', 'noBC', 'zeroGradient'}
                     
                 otherwise
-                    warning(['Unknown type of boundary condition for ' ...
-                             solverInfo.variables{i} ' at ' boundaryNames{j} ...
-                             '. Check 0/' solverInfo.variables{i} ' file'])
-                    system.error.message = 'Unknown type of solver';
-                    return
+                    error(['Unknown type of boundary condition for ' ...
+                             solverInfo.variables{iNV} ' at ' boundaryNames{jBN} ...
+                             '. Check 0/' solverInfo.variables{iNV} ' file'])
             end
         end
         
         % Store boundary information back into system
-        system.solver.variables.(solverInfo.variables{i}).boundaries = tBoundaries;
+        system.solver.variables.(solverInfo.variables{iNV}).boundaries = tBoundaries;
     end
 end

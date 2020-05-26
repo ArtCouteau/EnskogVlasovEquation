@@ -1,0 +1,172 @@
+function result = evaluateSpatialDerivative(system, iterSV, eqSubString, varName, timeField)
+    % Evaluate the spatial derivative part based on selected schemes
+    
+    controlInfo = system.input.control.info;
+    nPoints = system.input.geometry.info.nPoints;
+    
+    display1DWarnings(system, 'Grid spacing')
+    dx = system.solver.mesh.deltaX;
+    
+    % Assign variables value
+    display1DWarnings(system, 'Reading subfields of non scalar variable')
+    fieldNamesV = fieldnames(system.solver.variables);
+    for iV = 1:numel(fieldNamesV)
+        if (~(isempty(strfind(eqSubString, fieldNamesV{iV}))))
+            if (strcmp(timeField, 'nP1'))
+                variable.(fieldNamesV{iV}) = ...
+                    returnIterSVField(system, iterSV, varName);
+            else
+                switch system.solver.variables.(fieldNamesV{iV}).type
+                    case 'scalar'
+                        variable.(fieldNamesV{iV}) = ...
+                            system.solver.variables.(fieldNamesV{iV}).field.(timeField);
+
+                    case 'vector'
+                        variable.(fieldNamesV{iV}) = ...
+                            system.solver.variables.(fieldNamesV{iV}).field.(timeField).X;
+
+                    case 'symmMatrix'
+                        variable.(fieldNamesV{iV}) = ...
+                            system.solver.variables.(fieldNamesV{iV}).field.(timeField).XX;
+                end
+            end
+        end
+    end
+    
+    % Assign parameters value
+    fieldNamesP = fieldnames(system.input.constants.parameters);
+    for iP = 1:numel(fieldNamesP)
+        if (~(isempty(strfind(eqSubString, fieldNamesP{iP}))))
+            parameter.(fieldNamesP{iP}) = ...
+                system.input.constants.parameters.(fieldNamesP{iP});
+        end
+    end
+    
+    eqSubString(strfind(eqSubString,'[')) = '(';
+    eqSubString(strfind(eqSubString,']')) = ')';
+    
+    % Return result
+    result = eval(eqSubString);
+    
+    function result = ddx(in)
+        % Return the evaluation of the first order derivative based on
+        % selected scheme
+        
+        switch controlInfo.schemes.spatial.firstOrder
+            case 'centered'
+                result = firstOrderCentered(in);
+                
+            case 'upwind'
+                result = upwindFirstOrder(in);
+
+            otherwise
+                error(['Unknown type of spatial first order scheme ' ...
+                       controlInfo.schemes.spatial.firstOrder...
+                       '. Check system/control file'])
+        end
+    end
+
+    function result = ddxx(in)
+        % Return the evaluation of the second order derivative based on
+        % selected scheme
+        
+        switch controlInfo.schemes.spatial.secondOrder
+            case 'centered'
+                result = secondOrderCentered(in);
+
+            otherwise
+                error(['Unknown type of spatial first order scheme ' ...
+                       controlInfo.schemes.spatial.firstOrder...
+                       '. Check system/control file'])
+        end
+    end 
+
+    function result = firstOrderCentered(in)
+        % Evaluate the first order derivative according to centered scheme
+        
+        % Discretization of the first order derivative
+        result = zeros(nPoints, 1);
+        result(2:nPoints-1) = (in(3:nPoints) - in(1:nPoints-2))*1/(2*dx);
+        
+        % BC correction
+        display1DWarnings(system, 'BC')
+        switch system.solver.variables.(varName).boundaries.bottom.type
+            case 'periodic'
+                result(1) = (in(2) - in(nPoints))*1/(2*dx);
+                
+            case 'noBC'
+                result(1) = (-(3/2)*in(1) + 2*in(2) - (1/2)*in(3))*1/dx;
+        end
+
+        switch system.solver.variables.(varName).boundaries.top.type
+            case 'periodic'
+                result(nPoints) = (in(1) - in(nPoints-1))*1/(2*dx);
+            
+            case 'noBC'
+                result(nPoints) = ((3/2)*in(nPoints) - 2*in(nPoints - 1) + ...
+                    (1/2)*in(nPoints - 2))*1/dx;
+        end
+    end
+
+function result = upwindFirstOrder(in)
+        % Evaluate the first order derivative according to upwind scheme
+        
+        % Discretization of the first order derivative
+        result = zeros(nPoints, 1);
+        result(1:nPoints-1) = (in(2:nPoints) - in(1:nPoints-1))*1/dx;
+        
+        % BC correction
+        display1DWarnings(system, 'BC')
+        switch system.solver.variables.(varName).boundaries.bottom.type
+            case 'periodic'
+                result(1) = (in(2) - in(1))*1/dx;
+                
+            case 'noBC'
+                result(1) = (in(2) - in(1))*1/dx;
+        end
+
+        switch system.solver.variables.(varName).boundaries.top.type
+            case 'periodic'
+                result(nPoints) = (in(1) - in(nPoints))*1/dx;
+            
+            case 'noBC'
+                result(nPoints) = (in(nPoints) - in(nPoints) - 1)*1/dx;
+        end
+    end
+
+    function result = secondOrderCentered(in)
+        % Evaluate the second order derivative according to centered scheme
+        
+        % Discretization of the second order derivative
+        result = zeros(nPoints, 1);
+        result(2:nPoints-1) = (in(3:nPoints) - 2*in(2:nPoints-1) + in(1:nPoints-2))*1/(dx^2);
+        
+        % BC correction
+        display1DWarnings(system, 'BC')
+        switch system.solver.variables.(varName).boundaries.bottom.type
+            case 'periodic'
+                result(1) = (in(2) - 2*in(1) + in(nPoints))*1/(dx^2);
+                
+            case 'noBC'
+                result(1) = (2*in(1) - 5*in(2) + 4*in(3) - in(4))*1/(dx^2);
+        end
+
+        switch system.solver.variables.(varName).boundaries.top.type
+            case 'periodic'
+                result(nPoints) = (in(1) - 2*in(nPoints) + in(nPoints - 1))*1/(dx^2);
+            
+            case 'noBC'
+                result(nPoints) = (2*in(nPoints) - 5*in(nPoints - 1) + ...
+                            4*in(nPoints - 2) - in(nPoints - 3))*1/(dx^2);
+        end
+    end
+
+    function result = Y0(density)
+        % Return the correlation function Y0
+        
+        eta = (pi*system.input.constants.parameters.partDiam^3*density)/ ...
+              (6*system.input.constants.parameters.partMass);
+        
+        result = (1/2)*(2 - eta)./(1 - eta).^3;
+    end
+end

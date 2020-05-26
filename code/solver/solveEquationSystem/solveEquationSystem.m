@@ -1,20 +1,14 @@
 function system = solveEquationSystem(system)
     % Solve the system of equations
     
-    solVar = system.solver.equations.solutionVariable;
+    solVar = system.solver.equationSystem.solutionVariable;
     
-    % Create temporary copy of fields at time (n)
-    tSolVarN = solVar.field.n;
-    
-    % TEST
-    for i = 1:length(tSolVarN)
-        solVar.field.n(i) = solVar.field.n(i) + 0.1;
-    end
-    % END TEST
-    
-    % Replace fields at time (n-1) by temporary copy
-    solVar.field.nM1 = tSolVarN;
+    % fsolve options
+%     options = optimset('Display','off');
+%     
+%     solVar.field = fsolve(@(x)system.solver.equationSystem.functionSystem(system, x), solVar.field, options);
+    solVar.field = fsolve(@(x)system.solver.equationSystem.functionSystem(system, x), solVar.field);
     
     % Store solution variable updated value back into system
-    system.solver.equations.solutionVariable = solVar;
+    system.solver.equationSystem.solutionVariable = solVar;
 end

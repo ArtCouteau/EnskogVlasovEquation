@@ -1,0 +1,8 @@
+<equations>
+    <equations>
+        <massConservation>
+            <variable variable="density" />
+            <equationStr equationStr="ddt[density] + ddx[density*speed] - ddxx[diff*density]" />
+        </massConservation>
+    </equations>
+</equations>

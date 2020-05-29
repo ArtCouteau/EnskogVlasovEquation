@@ -1,7 +1,7 @@
 function system = generateTranslatedEquationSystem(system)
     % Generate system of equations from translation
     
-    geometryInfo = system.input.geometry.info;
+    nPoints = system.input.geometry.info.nPoints;
     equations = system.solver.interpretor.equations;
     
     if (numel(fieldnames(equations)) ~= numel(system.solver.info.equations))
@@ -15,10 +15,12 @@ function system = generateTranslatedEquationSystem(system)
     system.solver.equationSystem.functionSystem = @buildEquationSystem;
     
     function solution = buildEquationSystem(system, iterSV)
+        solution = zeros(nPoints*system.solver.info.nVariables,1);
+        
         % Build the system of equation
         fieldNamesEq = fieldnames(equations);
         for iEq = 1:numel(fieldNamesEq)
-            solution((iEq-1)*geometryInfo.nPoints + 1:iEq*geometryInfo.nPoints) = ...
+            solution((iEq-1)*nPoints + 1:iEq*nPoints) = ...
                 equations.(fieldNamesEq{iEq}).function(system, iterSV);
         end
     end

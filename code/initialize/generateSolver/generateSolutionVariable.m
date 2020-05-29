@@ -2,7 +2,6 @@ function system = generateSolutionVariable(system)
     % Generates the solution variable, containing all variables having a
     % conservation equation
     
-    timeFields = system.input.control.info.schemes.temporal.timeFields;
     geometryInfo = system.input.geometry.info;
     solverInfo = system.solver.info;
     

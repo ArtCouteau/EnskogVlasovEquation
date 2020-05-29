@@ -7,7 +7,7 @@ function system = readControl(system)
     
     % Converts strings to other types (if necessary)
     control.info = convStructFields2Num(control.info, ...
-        {'deltaT','tEnd','tOutput','display','functions'});
+        {'deltaT','tEnd','outputFreq','display','functions'});
             
     % Check number of time steps needed to construct solution, based on
     % temporal scheme

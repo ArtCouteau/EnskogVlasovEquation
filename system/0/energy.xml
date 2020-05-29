@@ -1,18 +1,18 @@
 <energy>
-    <defaultValue defaultValue="1.385e5" />
+    <defaultValue defaultValue="0.65" />
 
     <boundaries>
         <bottom>
             <type
                 type="fixedValue"
-                value="1.385e5"
+                value="0.65"
             /> 
         </bottom>
         
         <top>
             <type
                 type="fixedValue"
-                value="1.385e5"
+                value="0.65"
             />
         </top>
     </boundaries>

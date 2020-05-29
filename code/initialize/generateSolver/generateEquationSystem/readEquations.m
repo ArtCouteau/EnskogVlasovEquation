@@ -6,7 +6,7 @@ function system = readEquations(system)
     % Reads XML equations file
     interpretor = [];
     interpretor = readXMLFile(interpretor, [system.mainPath '\system\equations\' ...
-        controlInfo.solver.name '\' controlInfo.solver.dimensions '\equations.xml']);
+        controlInfo.solver.name '\equations.xml']);
     
     % Store equations info back into system
     system.solver.interpretor = interpretor;

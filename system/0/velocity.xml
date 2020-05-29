@@ -8,14 +8,14 @@
     <boundaries>
         <bottom>
             <type
-                type="fixedValue"
+                type="noBC"
                 value="0"
             /> 
         </bottom>
         
         <top>
             <type
-                type="fixedValue"
+                type="noBC"
                 value="0"
             />
         </top>

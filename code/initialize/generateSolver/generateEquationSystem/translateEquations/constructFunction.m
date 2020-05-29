@@ -2,6 +2,7 @@ function func = constructFunction(system, eqString, varName)
     % Construct function from translation information and selected schemes
     
     controlInfo = system.input.control.info;
+    eqName = system.solver.variables.(varName).equation;
     
     func = @equationFunction;
     
@@ -9,20 +10,20 @@ function func = constructFunction(system, eqString, varName)
         % Return result as the sum of temporal derivative and explicit and
         % implicit contributions
         
-        subFunctions = findSubFunctions(eqString);
-        
-        if (subFunctions.bool)
-            if (~strcmp(eqString(subFunctions.idxPair(1).idx(1):subFunctions.idxPair(1).idx(1)+3), 'ddt['))
-                error(['Error in equation interpretor for ' varName ' equation:' ...
-                    ' the temporal derivative should appear first.'])
-            end
-
-            result = ...
-                evaluateTempString(system, iterSV, eqString(1:subFunctions.idxPair(1).idx(2))) + ...
-                evaluateSpatialString(system, iterSV, eqString(subFunctions.idxPair(1).idx(2)+2:end));
-        else
-            error(['Error in equation interpretor for ' varName ' equation:' ...
-                   ' expected to find temporal derivative.'])
+        switch system.solver.interpretor.equations.(eqName).type
+            case 'conservation'
+                idx = findTempDer(eqString);
+                result = ...
+                    evaluateTempString(system, iterSV, eqString(1:idx-1)) + ...
+                    evaluateSpatialString(system, iterSV, eqString(idx+1:end));
+                
+            case 'constitutive'
+                result = evaluateSpatialString(system, iterSV, eqString);
+                
+            otherwise
+                error(['Unknown type of equation ' ...
+                       system.solver.interpretor.equations.(eqName).type ...
+                       ' in ' varName ' equation.'])
         end
     end
 
@@ -103,51 +104,29 @@ function func = constructFunction(system, eqString, varName)
         end
     end
 
-    function subFunction = findSubFunctions(eqSubString)
-        % Check if cSS contains a sub function (derivative) and give
-        % start and end indexes of the first level of subFunctions
+    function idx = findTempDer(eqSubString)
+        % Return index of operator after time derivative
         
-        SF.idx = sort([strfind(eqSubString, 'ddt[') ...
-                       strfind(eqSubString, 'ddx[') ...
-                       strfind(eqSubString, 'ddxx[') ...
-                       strfind(eqSubString, ']')]);
+        tempDerIdx = strfind(eqSubString, 'ddt[');
         
-        if (isempty(SF.idx))
-            subFunction.bool = 0;
-            return
-        elseif (mod(numel(SF.idx),2) ~= 0)
-            error('Translation error: odd number of subfunction indicators')
-        else
-            % Obtain pair of indices for each subFunction on the first
-            % level of eqSubString
-            subFunction.bool = 1;
-            
-            SF.start = ones(size(SF.idx));
-            endSF = strfind(eqSubString, ']');
-            for iESF = 1:numel(SF.start)
-                if(ismember(SF.idx(iESF), endSF))
-                    SF.start(iESF) = 0;
-                end
-            end
-            
-            SF.level = ones(size(SF.idx));
-            lvl = 1;
-            for iSF = 1:numel(SF.idx)
-                SF.level(iSF) = lvl;
-                if (iSF ~= numel(SF.idx))
-                    if ((SF.start(iSF)) && (SF.start(iSF+1)))
-                        lvl = lvl + 1;
-                    elseif ((~(SF.start(iSF))) && (~(SF.start(iSF+1))))
-                        lvl = lvl - 1;
-                    end
-                end
-            end
-            
-            levelPairs = SF.idx(SF.level == 1);
-            for iLP = 1:numel(levelPairs)/2
-                subFunction.idxPair(iLP).idx = ...
-                    [levelPairs(2*iLP - 1) levelPairs(2*iLP)];
-            end
+        if (numel(tempDerIdx) < 1)
+            error(['Expected to find a temporal derivative in ' ...
+                   varName ' conservation equation.'])
+        elseif (numel(tempDerIdx) > 1)
+            error(['Expected only a single temporal derivative in ' ...
+                   varName ' conservation equation.'])
         end
+            
+        spatDerIdx = sort([strfind(eqSubString, 'ddx[') ...
+                       strfind(eqSubString, 'ddxx[')]);
+                   
+        if (any((tempDerIdx < spatDerIdx) == 0))
+            error(['Expected the temporal derivative in ' ...
+                   varName ' conservation equation to be in first position'])
+        end
+        
+        % Return index after the first ']' coding for the + operator
+        endDerIdx = strfind(eqSubString, ']');
+        idx = endDerIdx(1) + 1;
     end
 end

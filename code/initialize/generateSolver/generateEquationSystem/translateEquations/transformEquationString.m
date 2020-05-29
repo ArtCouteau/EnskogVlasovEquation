@@ -13,7 +13,6 @@ function eqString = transformEquationString(system, eqString, varName)
     checkEqString = strrep(checkEqString, ']', ')');
     
     % Transform variable names
-    display1DWarnings(system, 'Reading subfields of non scalar variable')
     fieldNamesV = fieldnames(system.solver.variables);
     for iV = 1:numel(fieldNamesV)
         eqString = strrep(eqString, fieldNamesV{iV}, ['variable.' fieldNamesV{iV}]);
@@ -29,12 +28,17 @@ function eqString = transformEquationString(system, eqString, varName)
     
     % Transform functions (only Y0 for now) names
     eqString = strrep(eqString, 'Y0', 'Y0(variable.density)');
-     checkEqString = strrep(checkEqString, 'Y0', '1');
+    checkEqString = strrep(checkEqString, 'Y0', '1');
+    
+    % Transform operators into element-wise operators
+    eqString = strrep(eqString, '*', '.*');
+    eqString = strrep(eqString, '/', './');
+    eqString = strrep(eqString, '^', '.^');
     
     try
         test = eval(checkEqString);
     catch
         error(['Error in equation interpretor for ' varName ' equation:' ...
-                'unknown elements, check variables and parameters are all defined.'])
+                ' unknown elements, check variables and parameters are all defined.'])
     end
 end

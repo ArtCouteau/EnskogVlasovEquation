@@ -1,0 +1,9 @@
+<equations>
+    <equations>
+        <testEquation>
+            <type type="conservation" />
+            <variable variable="density" />
+            <equationStr equationStr="ddt[density] + ddx[velocity*density] - ddxx[diff*density]" />
+        </testEquation>
+    </equations>
+</equations>

@@ -1,12 +1,19 @@
 <initialFields>
     <density>
-        <expressionD1>
-            <name name="expressionD1" />
+        <boxD1>
+            <name name="boxD1" />
             <type> 
-                <name name="expression" />
-                <expression expression="1.67 + 498.33*0.5*(1 + (2/pi)*atan(mesh.x/partDiam - 70))" />
-                <condition condition="(mesh.x GOE 0) AND (mesh.x SOE 1)" />
+                <name name="box" />
+                <value value="2" />
+                <domain>
+                    <X0 X0="40" />
+                    <X1 X1="60" />
+                    <Y0 Y0="0" />
+                    <Y1 Y1="1" />
+                    <Z0 Z0="0" />
+                    <Z1 Z1="1" />
+                </domain>
             </type>
-        </expressionD1>
+        </boxD1>
     </density>
 </initialFields>

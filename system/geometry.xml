@@ -1,9 +1,9 @@
 <geometry>
     <info>
-        <LX LX="2.82e-8" />
+        <LX LX="100" />
         <LY LY="1" />
         <LZ LZ="1" />
-        <nPointsX nPointsX="100" />
+        <nPointsX nPointsX="200" />
         <nPointsY nPointsY="1" />
         <nPointsZ nPointsZ="1" />
     </info>

@@ -1,1 +1,0 @@
-ddt[density]+ddx[density*velocityX]

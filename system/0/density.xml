@@ -4,13 +4,13 @@
     <boundaries>
         <bottom>
             <type
-                type="noBC"
+                type="periodic"
             /> 
         </bottom>
         
         <top>
             <type
-                type="noBC"
+                type="periodic"
             />
         </top>
     </boundaries>

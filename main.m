@@ -20,5 +20,3 @@ system = solve(system);
 
 % Remove path to all functions
 rmpath(genpath(system.mainPath))
-
-disp('Simulation has ended')

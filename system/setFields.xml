@@ -2,12 +2,12 @@
     <density>
         <boxD1>
             <name name="boxD1" />
-            <value value="5" />
             <type> 
                 <name name="box" />
+                <value value="2" />
                 <domain>
-                    <X0 X0="0" />
-                    <X1 X1="0.7" />
+                    <X0 X0="40" />
+                    <X1 X1="60" />
                     <Y0 Y0="0" />
                     <Y1 Y1="1" />
                     <Z0 Z0="0" />
@@ -15,43 +15,5 @@
                 </domain>
             </type>
         </boxD1>
-        
-        <boxD2>
-            <name name="boxD2" />
-            <value value="2" />
-            <type> 
-                <name name="box" />
-                <domain>
-                    <X0 X0="0.8" />
-                    <X1 X1="0.9" />
-                    <Y0 Y0="0" />
-                    <Y1 Y1="1" />
-                    <Z0 Z0="0" />
-                    <Z1 Z1="1" />
-                </domain>
-            </type>
-        </boxD2>
     </density>
-    
-    <velocity>
-            <boxV1>
-            <name name="boxV1" />
-            <value> 
-                <X X="3" />
-                <Y Y="0" />
-                <Z Z="0" />
-            </value>
-            <type> 
-                <name name="box" />
-                <domain>
-                    <X0 X0="0" />
-                    <X1 X1="0.7" />
-                    <Y0 Y0="0" />
-                    <Y1 Y1="1" />
-                    <Z0 Z0="0" />
-                    <Z1 Z1="1" />
-                </domain>
-            </type>
-        </boxV1>
-    </velocity>
 </initialFields>

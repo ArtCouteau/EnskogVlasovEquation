@@ -1,25 +1,25 @@
 <control>
     <info>
         <solver>
-            <order order="1stOrder" />
+            <name name="test" />
             <dimensions dimensions="1D" />
-            <timeEvolution timeEvolution="steadyState" />
+            <timeEvolution timeEvolution="transient" />
         </solver>
         
-        <deltaT deltaT="0.01" />
-        <tEnd tEnd="1" />
-        <tOutput tOutput="0.1" />
-        <outuputFile outputFile="output" />
+        <deltaT deltaT="1e-1" />
+        <tEnd tEnd="10" />
+        <outputFreq outputFreq="10" />
+        <outputName outputName="AdvectionDiffusionEquation" />
         
         <display>
             <displayMessages displayMessages="0" />
-            <displayProgression displayProgression="0" />
+            <displayProgression displayProgression="1" />
             <display1DWarnings display1DWarnings="0" />
         </display>
         
         <schemes>
             <temporal> 
-                <scheme scheme="EulerForward" />
+                <scheme scheme="EulerBackward" />
             </temporal>
             
             <spatial>
@@ -27,8 +27,6 @@
                 <secondOrder secondOrder="centered" />
             </spatial>
         </schemes>
-        
-        <matrixSystemSolver matrixSystemSolver="Jacobi" />
         
         <functions>
             <setFields setFields="1" />

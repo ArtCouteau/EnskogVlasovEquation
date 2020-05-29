@@ -1,18 +1,18 @@
 <energy>
-    <defaultValue defaultValue="1e2" />
+    <defaultValue defaultValue="0.65" />
 
     <boundaries>
         <bottom>
             <type
-                type="noJump"
-                value="0"
+                type="fixedValue"
+                value="0.65"
             /> 
         </bottom>
         
         <top>
             <type
-                type="noJump"
-                value="0"
+                type="fixedValue"
+                value="0.65"
             />
         </top>
     </boundaries>

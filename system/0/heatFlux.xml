@@ -1,6 +1,6 @@
 <heatFlux>
     <defaultValue> 
-        <X X="10" />
+        <X X="0" />
         <Y Y="0" />
         <Z Z="0" />
     </defaultValue>
@@ -8,15 +8,13 @@
     <boundaries>
         <bottom>
             <type
-                type="noJump"
-                value="0"
+                type="noBC"
             /> 
         </bottom>
         
         <top>
             <type
-                type="noJump"
-                value="0"
+                type="noBC"
             />
         </top>
     </boundaries>

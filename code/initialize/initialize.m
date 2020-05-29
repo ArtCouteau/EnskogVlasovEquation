@@ -6,6 +6,15 @@ function system = initialize(system)
     system = readGeometry(system);
     system = readConstants(system);
     
+    % Create output directory or clean it
+    if (~exist(['system\output\' system.input.control.info.outputName], 'dir'))
+        mkdir(['system\output\' system.input.control.info.outputName])
+    elseif (numel(dir(['system\output\' system.input.control.info.outputName])) > 2)
+        warning('off', 'MATLAB:RMDIR:RemovedFromPath')
+        rmdir(['system\output\' system.input.control.info.outputName '\*'], 's')
+        warning('on', 'MATLAB:RMDIR:RemovedFromPath')
+    end
+    
     % Constructs variables fields with initial conditions
     system = initialConditions(system);
     
@@ -18,4 +27,7 @@ function system = initialize(system)
     
     % Generate system of equation
     system = generateSolver(system);
+    
+    % Write initial conditions
+    writeOutput(system)
 end

@@ -27,6 +27,9 @@ function system = generateVariables(system)
                 return
         end
         
+        % Assign equations to variables
+        tVariableI.equation = system.solver.info.equations{iNV};
+        
         % Matrices containing solution variables fields
         for jTF = 1:numel(controlInfo.schemes.temporal.timeFields)
             tVariableI.field.(controlInfo.schemes.temporal.timeFields{jTF}) = ...

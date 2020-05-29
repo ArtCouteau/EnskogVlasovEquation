@@ -1,6 +1,6 @@
 <velocity>
     <defaultValue> 
-        <X X="1" />
+        <X X="0" />
         <Y Y="0" />
         <Z Z="0" />
     </defaultValue>
@@ -8,14 +8,14 @@
     <boundaries>
         <bottom>
             <type
-                type="noJump"
+                type="noBC"
                 value="0"
             /> 
         </bottom>
         
         <top>
             <type
-                type="noJump"
+                type="noBC"
                 value="0"
             />
         </top>

@@ -2,7 +2,6 @@ function system = generateSolutionVariable(system)
     % Generates the solution variable, containing all variables having a
     % conservation equation
     
-    timeFields = system.input.control.info.schemes.temporal.timeFields;
     geometryInfo = system.input.geometry.info;
     solverInfo = system.solver.info;
     
@@ -26,35 +25,31 @@ function system = generateSolutionVariable(system)
     end
     
     % Set the solution variable to zero
-    for iTF = 1:numel(timeFields)
-        solVariable.field.(timeFields{iTF}) = ...
-            zeros(solVariable.numelem*geometryInfo.nPoints,1);
-    end
+    solVariable.field = ...
+        zeros(solVariable.numelem*geometryInfo.nPoints,1);
     
     % Assign to the solution variable the initial values of the variables
-    for iTF = 1:numel(timeFields)
-        idxSolVar = 1;
-        for jSV = 1:numel(solverInfo.variables)
-            tVariableJ = system.solver.variables.(solverInfo.variables{jSV});
-            switch tVariableJ.type
-                case 'scalar'
-                    solVariable.field.(timeFields{iTF})(idxSolVar:idxSolVar + geometryInfo.nPoints - 1) = ...
-                            tVariableJ.field.(timeFields{iTF});
-                    solVariable.idxVariable.(solverInfo.variables{jSV}) = idxSolVar;
-                    idxSolVar = idxSolVar + geometryInfo.nPoints;
+    idxSolVar = 1;
+    for jSV = 1:numel(solverInfo.variables)
+        tVariableJ = system.solver.variables.(solverInfo.variables{jSV});
+        switch tVariableJ.type
+            case 'scalar'
+                solVariable.field(idxSolVar:idxSolVar + geometryInfo.nPoints - 1) = ...
+                        tVariableJ.field.n;
+                solVariable.idxVariable.(solverInfo.variables{jSV}) = idxSolVar;
+                idxSolVar = idxSolVar + geometryInfo.nPoints;
 
-                case {'vector','symmMatrix'}
-                    fieldnamesVT = fieldnames(tVariableJ.field.(timeFields{iTF}));
-                    for kVT = 1:numel(fieldnamesVT)
-                        solVariable.field.(timeFields{iTF})(idxSolVar:idxSolVar + geometryInfo.nPoints - 1) = ...
-                                tVariableJ.field.(timeFields{iTF}).(fieldnamesVT{kVT});
-                        solVariable.idxVariable.(solverInfo.variables{jSV}).(fieldnamesVT{kVT}) = idxSolVar;
-                        idxSolVar = idxSolVar + geometryInfo.nPoints;
-                    end
-                    
-                otherwise
-                    error(['Unknown type of variable ' type]) 
-            end
+            case {'vector','symmMatrix'}
+                fieldnamesVT = fieldnames(tVariableJ.field.n);
+                for kVT = 1:numel(fieldnamesVT)
+                    solVariable.field(idxSolVar:idxSolVar + geometryInfo.nPoints - 1) = ...
+                            tVariableJ.field.n.(fieldnamesVT{kVT});
+                    solVariable.idxVariable.(solverInfo.variables{jSV}).(fieldnamesVT{kVT}) = idxSolVar;
+                    idxSolVar = idxSolVar + geometryInfo.nPoints;
+                end
+
+            otherwise
+                error(['Unknown type of variable ' type]) 
         end
     end
     

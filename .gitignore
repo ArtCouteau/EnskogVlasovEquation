@@ -1,2 +1,5 @@
 # Matlab autosave files #
 *.asv
+
+# Output files #
+system/output

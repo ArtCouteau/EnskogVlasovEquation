@@ -1,182 +1,132 @@
-function func = constructFunction(system, codedString)
+function func = constructFunction(system, eqString, varName)
     % Construct function from translation information and selected schemes
     
-    translator = system.solver.interpretor.translator;
     controlInfo = system.input.control.info;
+    eqName = system.solver.variables.(varName).equation;
     
     func = @equationFunction;
     
-    function result = equationFunction(iterSV)
-        % Return the fully discretized equation as a function of the
-        % solution variable at time n
+    function result = equationFunction(system, iterSV)
+        % Return result as the sum of temporal derivative and explicit and
+        % implicit contributions
         
-        % Evaluate temporal derivative
-%         tempDer = findSubFunction(codedString);
-%         if (codedString(tempDer.idxPair(1)) == translator.elements.ddt.codeDic)
-%             if (strcmp(controlInfo.solver.timeEvolution, 'steadyState'))
-%                 resultTempDer = 0;
-%             else
-%                 resultTempDer = (1/system.input.control.info.deltaT)* ...
-%                     evaluateSubFunctionLevel(iterSV, codedString(tempDer.idxPair(1):tempDer.idxPair(2), 'n')) - ...
-%                     evaluateSubFunctionLevel(iterSV, codedString(tempDer.idxPair(1):tempDer.idxPair(2), 'nM1'));
-%             end
-%         else
-%             error('The temporal derivative should appear first in the equation string')
-%         end
-            
-        % Evaluate the sum of implicit and explicit parts
-        result = evaluateSubFunctionLevel(iterSV, codedString, 'n');
-    end
-
-    function result = evaluateSubFunctionLevel(iterSV, codedSubString, timeField)
-        % Return the result of operations of functions of the same
-        % level: ex A*(B + C) + D, recursive if subfunctions are found
-        
-        subFunction = findSubFunction(codedSubString);
-        if (~(subFunction.bool))
-            result = evaluateBasicOperations(iterSV, codedSubString, timeField);
-        else
-            idxSF = subFunction.idxPair;
-            if(idxSF(1) == 1)
-                if (idxSF(2) == numel(codedSubString))
-                    result = translator.functions{codedSubString(idxSF(1))}...
-                        (system, ...
-                         evaluateSubFunctionLevel(iterSV, codedSubString(2:end-1), timeField));
-                else
-                    result = translator.functions{codedSubString(idxSF(2)+1)}...
-                        (translator.functions{codedSubString(idxSF(1))}...
-                            (system, ...
-                             evaluateSubFunctionLevel(iterSV, codedSubString(2:idxSF(2)-1), timeField)), ...
-                         evaluateSubFunctionLevel(iterSV, codedSubString(idxSF(2)+2:end), timeField), ...
-                         translator.elements.(translator.codeDic{codedSubString(idxSF(2)+1)}).string);
-                end
-            else
-                if (idxSF(2) == numel(codedSubString))
-                    result = translator.functions{codedSubString(idxSF(1)-1)}...
-                        (evaluateBasicOperations(iterSV, codedSubString(1:idxSF(1)-2), timeField), ...
-                         translator.functions{codedSubString(idxSF(1))}...
-                            (system, ...
-                             evaluateSubFunctionLevel(iterSV, codedSubString(idxSF(1)+1:end-1), timeField)), ...
-                         translator.elements.(translator.codeDic{codedSubString(idxSF(1)-1)}).string);
-                else
-                    % Check priority of operators before and after sub function
-                    if (translator.elements.(translator.codeDic{codedSubString(idxSF(1)-1)}).priority)
-                        result = translator.functions{codedSubString(idxSF(2)+1)}...
-                            (evaluateSubFunctionLevel(iterSV, codedSubString(1:idxSF(2)), timeField), ...
-                             evaluateSubFunctionLevel(iterSV, codedSubString(idxSF(2)+2:end), timeField), ...
-                             translator.elements.(translator.codeDic{codedSubString(idxSF(2)+1)}).string);
-                    else
-                        result = translator.functions{codedSubString(idxSF(1)-1)}...
-                            (evaluateBasicOperations(iterSV, codedSubString(1:idxSF(1)-2), timeField), ...
-                             translator.functions{codedSubString(idxSF(2)+1)}...
-                                (translator.functions{codedSubString(idxSF(1))}...
-                                    (system, ...
-                                     evaluateSubFunctionLevel(iterSV, codedSubString(idxSF(1)+1:idxSF(2)-1), timeField)), ...
-                                 evaluateSubFunctionLevel(iterSV, codedSubString(idxSF(2)+2:end), timeField), ...
-                                 translator.elements.(translator.codeDic{codedSubString(idxSF(2)+1)}).string), ...
-                             translator.elements.(translator.codeDic{codedSubString(idxSF(1)-1)}).string);
-                    end
-                end
-            end
-        end 
-    end
-
-    function result = evaluateBasicOperations(iterSV, codedSubString, timeField)
-        % Return the result of the basic operations:
-        % (Var/Param/Num) (op) (V/P/N) (op) (V/P/N) ...
-        
-        if (mod(numel(codedSubString), 2) == 0)
-            error('Basic operations string length is even')
-        end
-        
-        if (numel(codedSubString) == 1)
-            result = evaluateOperand(iterSV, codedSubString, timeField);
-        elseif (numel(codedSubString) == 3)
-            result = translator.functions{codedSubString(2)}...
-                (evaluateOperand(iterSV, codedSubString(1), timeField), ...
-                 evaluateOperand(iterSV, codedSubString(3), timeField), ...
-                 translator.elements.(translator.codeDic{codedSubString(2)}).string);
-        else
-            % Find next low priority operator (+ or -)
-            idxLPO = 2;
-            while ((translator.elements.(translator.codeDic{codedSubString(idxLPO)}).priority) ...
-                && (idxLPO < numel(codedSubString)-1))
-                idxLPO = idxLPO + 2;
-            end
-            
-            result = translator.functions{codedSubString(idxLPO)}...
-                    (evaluateBasicOperations(iterSV, codedSubString(1:idxLPO-1), timeField), ...
-                     evaluateBasicOperations(iterSV, codedSubString(idxLPO+1:end), timeField), ...
-                     translator.elements.(translator.codeDic{codedSubString(idxLPO)}).string);
-        end
-    end
-
-    function result = evaluateOperand(iterSV, codeDicEntry, timeField)
-        % Evaluate the operand coded by codeDicEntry. Return a variable,
-        % parameter or number
-        
-        % Return variable
-        if (strcmp(translator.elements.(translator.codeDic{codeDicEntry}).type,'variable'))
-            if ((strcmp(controlInfo.solver.timeEvolution, 'steadyState')) || (strcmp(timeField, 'n')))
-                result = returnIterSVField(system, iterSV, translator.codeDic{codeDicEntry});
-            else
+        switch system.solver.interpretor.equations.(eqName).type
+            case 'conservation'
+                idx = findTempDer(eqString);
                 result = ...
-                    translator.functions{codeDicEntry}(system, translator.codeDic{codeDicEntry}, timeField);
-            end
-            
-        % Return parameter
-        elseif (strcmp(translator.elements.(translator.codeDic{codeDicEntry}).type,'parameter'))
-            result = translator.functions{codeDicEntry}(system, translator.codeDic{codeDicEntry});
-            
-        % Return number
-        elseif (strcmp(translator.elements.(translator.codeDic{codeDicEntry}).type,'number'))
-            result = translator.functions{codeDicEntry}...
-                (translator.elements.(translator.codeDic{codeDicEntry}).string);
-            
-        else
-            error(['Unknown type of entry n°' codeDicEntry ' in translator'])
+                    evaluateTempString(system, iterSV, eqString(1:idx-1)) + ...
+                    evaluateSpatialString(system, iterSV, eqString(idx+1:end));
+                
+            case 'constitutive'
+                result = evaluateSpatialString(system, iterSV, eqString);
+                
+            otherwise
+                error(['Unknown type of equation ' ...
+                       system.solver.interpretor.equations.(eqName).type ...
+                       ' in ' varName ' equation.'])
         end
     end
 
-    function subFunction = findSubFunction(codedEq)
-        % Check if cSS contains a sub function (parenthesis or derivative)
-        % and give start and end indexes and the level of subFunctions
-        % CAN BE OPTIMIZED SINCE ONLY FIRST INDEX PAIR IS NEEDED NOW
+    function result = evaluateTempString(system, iterSV, eqSubString)
+        % Return the evaluation of the temporal derivative in the equation
         
-        SF.index = []; SF.start = [];
-        subFunction.bool = 0;
-        for iCE = 1:numel(codedEq)
-            if (strcmp(translator.elements.(translator.codeDic{codedEq(iCE)}).type,'subFuncStart'))
-                subFunction.bool = 1;
-                SF.index = [SF.index; iCE];
-                SF.start = [SF.start; 1];
-            elseif (strcmp(translator.elements.(translator.codeDic{codedEq(iCE)}).type, 'subFuncEnd'))
-                SF.index = [SF.index; iCE];
-                SF.start = [SF.start; 0];
-            end
+        switch controlInfo.solver.timeEvolution
+            case 'steadyState'
+                result = 0;
+            case 'transient'
+                result = evaluateTempDerivative(system, iterSV, eqSubString, varName);
+            otherwise
+                error(['Unknown timeEvolution type ' ...
+                    controlInfo.solver.timeEvolution ...
+                    '. Check control file'])
         end
-        
-        if (mod(numel(SF.index),2) ~= 0)
-            error('Translation error: odd number of subfunction indicators')
-        elseif (~(subFunction.bool))
-            return
-        else
-            SF.level = ones(numel(SF.index), 1);
-            lvl = 1;
-            for iSF = 1:numel(SF.index)
-                SF.level(iSF) = lvl;
-                if (iSF ~= numel(SF.index))
-                    if ((SF.start(iSF)) && (SF.start(iSF+1)))
-                        lvl = lvl + 1;
-                    elseif ((~(SF.start(iSF))) && (~(SF.start(iSF+1))))
-                        lvl = lvl - 1;
-                    end
+    end
+
+    function result = evaluateSpatialString(system, iterSV, eqSubString)
+        % Return the evaluation of the spatial part of the equation, as the
+        % sum of implicit and explicit contributions
+               
+        switch controlInfo.solver.timeEvolution
+            case 'steadyState'
+                result = evaluateSpatialDerivative(system, iterSV, eqSubString, varName, 'nP1');
+            case 'transient'
+                switch controlInfo.schemes.temporal.scheme
+                    case 'EulerForward'
+                        result = evaluateSpatialDerivative(system, iterSV, eqSubString, varName, 'n');
+                        
+                    case 'EulerBackward'
+                        result = evaluateSpatialDerivative(system, iterSV, eqSubString, varName, 'nP1');
+
+                    case 'Crank-Nicholson'
+                        result = ...
+                            0.5*evaluateSpatialDerivative(system, iterSV, eqSubString, varName, 'nP1') + ...
+                            0.5*evaluateSpatialDerivative(system, iterSV, eqSubString, varName, 'n');
+                        
+                    otherwise
+                        error(['Unknown type of time scheme ' ...
+                               controlInfo.schemes.temporal.scheme...
+                               '. Check system/control file'])
                 end
-            end
-            
-            levelPairs = SF.index(SF.level == 1);
-            subFunction.idxPair = ...
-                [levelPairs(1) levelPairs(2)];
+                    
+            otherwise
+                error(['Unknown timeEvolution type ' ...
+                    controlInfo.solver.timeEvolution ...
+                    '. Check control file'])
         end
+        
+        % Correction of BC
+        result = correctionBC(system, iterSV, result);
+    end
+
+    function result = correctionBC(system, iterSV, result)
+        % Correct the BC according to selected schemes 
+        
+        display1DWarnings(system, 'BC')
+        
+        iterSVField = returnIterSVField(system, iterSV, varName);
+        nPoints = system.input.geometry.info.nPoints;
+        switch system.solver.variables.(varName).boundaries.bottom.type
+            case 'fixedValue'
+                result(1) = iterSVField(1) - ...
+                    system.solver.variables.(varName).boundaries.bottom.value;
+                
+            case 'zeroGradient'
+                result(1) = iterSVField(1) - iterSVField(2);
+        end
+
+        switch system.solver.variables.(varName).boundaries.top.type
+            case 'fixedValue'
+                result(nPoints) = iterSVField(nPoints) - ...
+                    system.solver.variables.(varName).boundaries.top.value;
+            
+            case 'zeroGradient'
+                result(nPoints) = iterSVField(nPoints) - iterSVField(nPoints-1);
+        end
+    end
+
+    function idx = findTempDer(eqSubString)
+        % Return index of operator after time derivative
+        
+        tempDerIdx = strfind(eqSubString, 'ddt[');
+        
+        if (numel(tempDerIdx) < 1)
+            error(['Expected to find a temporal derivative in ' ...
+                   varName ' conservation equation.'])
+        elseif (numel(tempDerIdx) > 1)
+            error(['Expected only a single temporal derivative in ' ...
+                   varName ' conservation equation.'])
+        end
+            
+        spatDerIdx = sort([strfind(eqSubString, 'ddx[') ...
+                       strfind(eqSubString, 'ddxx[')]);
+                   
+        if (any((tempDerIdx < spatDerIdx) == 0))
+            error(['Expected the temporal derivative in ' ...
+                   varName ' conservation equation to be in first position'])
+        end
+        
+        % Return index after the first ']' coding for the + operator
+        endDerIdx = strfind(eqSubString, ']');
+        idx = endDerIdx(1) + 1;
     end
 end

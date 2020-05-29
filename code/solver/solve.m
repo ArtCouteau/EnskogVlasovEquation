@@ -3,14 +3,12 @@ function system = solve(system)
     %
     % Run the simulation until specified time
     
-    controlInfo = system.input.control.info;
-    
     % Time loop
-    while(system.solver.time < controlInfo.tEnd)
-        % Solve equations
+    while(system.solver.timeControl.iter < system.solver.timeControl.nIter)        
+        % Solve system of equations
         system = solveEquationSystem(system);
         
-        % Update variables and time step
+        % Update variables and time
         system = updateSolver(system);
         
         % Write output files

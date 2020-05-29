@@ -1,18 +1,16 @@
 <density>
-    <defaultValue defaultValue="15" />
+    <defaultValue defaultValue="1" />
 
     <boundaries>
         <bottom>
             <type
-                type="noJump"
-                value="0"
+                type="periodic"
             /> 
         </bottom>
         
         <top>
             <type
-                type="noJump"
-                value="0"
+                type="periodic"
             />
         </top>
     </boundaries>

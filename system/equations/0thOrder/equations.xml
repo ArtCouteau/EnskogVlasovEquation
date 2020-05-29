@@ -1,0 +1,21 @@
+<equations>
+    <equations>
+        <massConservation>
+            <type type="conservation" />
+            <variable variable="density" />
+            <equationStr equationStr="ddt[density] + ddx[density*velocity]" />
+        </massConservation>
+        
+        <momentumConservation>
+            <type type="conservation" />
+            <variable variable="velocity" />
+            <equationStr equationStr="density*ddt[velocity] + density*velocity*ddx[velocity] + ddx[(density*energy*(1 + beta*density*Y0) - (gamma*phi)/(gamma-3)*beta*density^2)]" />
+        </momentumConservation>
+        
+        <energyConservation>
+            <type type="conservation" />
+            <variable variable="energy" />
+            <equationStr equationStr="3/2*density*ddt[energy] + density*energy*(1 + beta*density*Y0)*ddx[velocity]" />
+        </energyConservation>
+    </equations>
+</equations>

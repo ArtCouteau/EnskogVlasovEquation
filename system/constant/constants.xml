@@ -1,7 +1,6 @@
 <constants>
     <parameters>
-        <a a="10" />
-        <b b="20" />
-        <m m="1e-20" />
+        <velocity velocity="1" />
+        <diff diff="1" />
     </parameters>
 </constants>

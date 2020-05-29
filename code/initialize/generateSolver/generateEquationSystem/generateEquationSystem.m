@@ -5,9 +5,6 @@ function system = generateEquationSystem(system)
     % Read equations
     system = readEquations(system);
     
-    % Inititialize translator
-    system = initializeTranslator(system);
-    
     % Translate equations (from string to function calls)
     system = translateEquations(system);
     

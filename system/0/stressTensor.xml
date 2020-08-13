@@ -11,13 +11,13 @@
     <boundaries>
         <bottom>
             <type
-                type="noBC"
+                type="zeroGradient"
             /> 
         </bottom>
         
         <top>
             <type
-                type="noBC"
+                type="zeroGradient"
             />
         </top>
     </boundaries>

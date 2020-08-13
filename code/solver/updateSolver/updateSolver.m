@@ -10,13 +10,14 @@ function system = updateSolver(system)
     switch system.input.control.info.solver.timeEvolution
         case 'steadyState'
             timeControl.iter = timeControl.nIter;
+            timeControl.time = 1;
         case 'transient'
             timeControl.iter = timeControl.iter + 1;
             timeControl.time = timeControl.time + system.input.control.info.deltaT;
         otherwise
             error(['Unknown timeEvolution type ' ...
-                system.input.control.info.solver.timeEvolution ...
-                '. Check control file'])
+                   system.input.control.info.solver.timeEvolution ...
+                   '. Check control file'])
     end
     
     % Store time control info back into solver

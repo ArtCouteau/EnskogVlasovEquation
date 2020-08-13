@@ -17,11 +17,11 @@ function writeOutput(system)
             
             switch system.solver.variables.(fieldNamesV{iV}).type
                 case 'scalar'
-                    fprintf(fileID, '%6.4f\n', system.solver.variables.(fieldNamesV{iV}).field.n);
+                    fprintf(fileID, '%f\n', system.solver.variables.(fieldNamesV{iV}).field.n);
                 case 'vector'
-                    fprintf(fileID, '%6.4f\n', system.solver.variables.(fieldNamesV{iV}).field.n.X);
+                    fprintf(fileID, '%f\n', system.solver.variables.(fieldNamesV{iV}).field.n.X);
                 case 'symmMatrix'
-                    fprintf(fileID, '%6.4f\n', system.solver.variables.(fieldNamesV{iV}).field.n.XX);
+                    fprintf(fileID, '%f\n', system.solver.variables.(fieldNamesV{iV}).field.n.XX);
             end
             
             fclose(fileID);

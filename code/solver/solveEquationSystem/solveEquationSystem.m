@@ -4,7 +4,7 @@ function system = solveEquationSystem(system)
     solVar = system.solver.equationSystem.solutionVariable;
     
     % fsolve options
-    options = optimset('Display','iter');
+    options = optimset('Display','iter','MaxFunEvals',20000); %
     
     solVar.field = ...
         fsolve(@(x)system.solver.equationSystem.functionSystem(system, x), solVar.field, options);

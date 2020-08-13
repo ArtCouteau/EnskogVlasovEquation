@@ -1,0 +1,9 @@
+<equations>
+    <equations>
+        <constantPressure>
+            <type type="constitutive" />
+            <variable variable="density" />
+            <equationStr equationStr="ddx[density*theta*(1 + beta*density*Y0) - beta*gamma*phi/(gamma - 3)*density^2]" />
+        </constantPressure>
+    </equations>
+</equations>

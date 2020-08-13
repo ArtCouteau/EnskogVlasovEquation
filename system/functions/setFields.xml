@@ -1,0 +1,12 @@
+<initialFields>
+    <energy>
+        <expressionE1>
+            <name name="expressionE1" />
+            <type> 
+                <name name="expression" />
+                <expression expression="0.651 - 0.001*(mesh.x/40)" />
+                <condition condition="1" />
+            </type>
+        </expressionE1>
+    </energy>
+</initialFields>

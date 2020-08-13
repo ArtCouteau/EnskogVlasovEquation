@@ -1,6 +1,10 @@
 <constants>
     <parameters>
-        <velocity velocity="1" />
-        <diff diff="1" />
+        <partDiam partDiam="1" />
+        <partMass partMass="1" />
+        <beta beta="2.094" />
+        <phi phi="1" />
+        <gamma gamma="6" />
+        <speed speed="0" />
     </parameters>
 </constants>

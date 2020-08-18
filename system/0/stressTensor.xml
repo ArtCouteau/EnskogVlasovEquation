@@ -11,13 +11,15 @@
     <boundaries>
         <bottom>
             <type
-                type="zeroGradient"
+                type="fixedValue"
+                value="0"
             /> 
         </bottom>
         
         <top>
             <type
-                type="zeroGradient"
+                type="fixedValue"
+                value="0"
             />
         </top>
     </boundaries>

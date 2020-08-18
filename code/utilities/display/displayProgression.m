@@ -20,25 +20,25 @@ function displayProgression(system)
     end
         
     % Plot variables
-    figure(1)
-    set(gcf, 'Units', 'Normalized', 'OuterPosition', [0, 0.25, 1, 0.75]);
-    fieldNamesV = fieldnames(system.solver.variables);
-    for iV = 1:numel(fieldNamesV)
-        subplot(1,system.solver.info.nVariables,iV)
-        switch system.solver.variables.(fieldNamesV{iV}).type
-            case 'scalar'
-                plot(linspace(0,geometryInfo.LX,geometryInfo.nPoints), ...
-                     system.solver.variables.(fieldNamesV{iV}).field.n)
-            case 'vector'
-                plot(linspace(0,geometryInfo.LX,geometryInfo.nPoints), ...
-                     system.solver.variables.(fieldNamesV{iV}).field.n.X)
-            case 'symmMatrix'
-                plot(linspace(0,geometryInfo.LX,geometryInfo.nPoints), ...
-                     system.solver.variables.(fieldNamesV{iV}).field.n.XX)
-        end
-        title(system.solver.variables.(fieldNamesV{iV}).name)
-    end
-    drawnow
+%     figure(1)
+%     set(gcf, 'Units', 'Normalized', 'OuterPosition', [0, 0.25, 1, 0.75]);
+%     fieldNamesV = fieldnames(system.solver.variables);
+%     for iV = 1:numel(fieldNamesV)
+%         subplot(1,system.solver.info.nVariables,iV)
+%         switch system.solver.variables.(fieldNamesV{iV}).type
+%             case 'scalar'
+%                 plot(linspace(0,geometryInfo.LX,geometryInfo.nPoints), ...
+%                      system.solver.variables.(fieldNamesV{iV}).field.n)
+%             case 'vector'
+%                 plot(linspace(0,geometryInfo.LX,geometryInfo.nPoints), ...
+%                      system.solver.variables.(fieldNamesV{iV}).field.n.X)
+%             case 'symmMatrix'
+%                 plot(linspace(0,geometryInfo.LX,geometryInfo.nPoints), ...
+%                      system.solver.variables.(fieldNamesV{iV}).field.n.XX)
+%         end
+%         title(system.solver.variables.(fieldNamesV{iV}).name)
+%     end
+%     drawnow
     
     % Display simulation progression
     if (controlInfo.display.displayProgression)

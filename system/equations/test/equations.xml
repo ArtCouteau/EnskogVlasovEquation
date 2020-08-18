@@ -1,9 +1,27 @@
 <equations>
-    <equations>
-        <testEquation>
+    <equations>        
+        <momentumConservation>
             <type type="conservation" />
             <variable variable="density" />
-            <equationStr equationStr="ddt[density] + ddx[velocity*density] - ddxx[diff*density]" />
-        </testEquation>
+            <equationStr equationStr="density*ddt[speed] + ddx[(density*energy*(1 + beta*density*Y0) - (gamma*phi)/(gamma-3)*beta*density^2) + (1 + 2/5*beta*density*Y0)*stressTensor + pi/60*partDiam^5/partMass*(ddxx[Y0*density^2*energy] + 3*Y0*ddxx[density^2*energy] - 12*Y0*ddx[density]*ddx[density*energy]) - 2*pi/15*partDiam^5/partMass*(gamma*phi)/(gamma-3)*(density*ddxx[density] - 1/2*ddx[density]^2)]" />
+        </momentumConservation>
+        
+        <energyConservation>
+            <type type="conservation" />
+            <variable variable="energy" />
+            <equationStr equationStr="3/2*density*ddt[energy] + ddx[(1 + 3/5*beta*density*Y0)*heatFlux] - ddx[2/3*partDiam^4*sqrt(pi)/partMass*density^2*Y0*sqrt(energy)*ddx[energy]] " />
+        </energyConservation>
+        
+        <stressTensorConstitutive>
+            <type type="constitutive" />
+            <variable variable="stressTensor" />
+            <equationStr equationStr="stressTensor" />
+        </stressTensorConstitutive>
+        
+        <heatFluxConstitutive>
+            <type type="constitutive" />
+            <variable variable="heatFlux" />
+            <equationStr equationStr="heatFlux + (5/2*density*energy*(1 + 3/5*beta*density*Y0))/(2/3*(16/5*density*sqrt(pi*energy)*partDiam^2/partMass*Y0))*ddx[energy]" />
+        </heatFluxConstitutive>
     </equations>
 </equations>

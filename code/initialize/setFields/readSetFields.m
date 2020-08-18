@@ -3,7 +3,7 @@ function system = readSetFields(system)
     
     % Reads XML initialFields file
     setFields = [];
-    setFields = readXMLFile(setFields, [system.mainPath '\system\setFields.xml']);
+    setFields = readXMLFile(setFields, [system.mainPath '\system\functions\setFields.xml']);
     
     % Converts strings to other types (if necessary)
     fieldNamesSF = fieldnames(setFields);
